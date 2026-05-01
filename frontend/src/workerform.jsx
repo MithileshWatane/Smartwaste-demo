@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 
-export default function WorkerForm() {
+export default function WorkerForm({ onSuccess }) {
   const url = import.meta.env.VITE_API_URL;
   
   const [formData, setFormData] = useState({
@@ -49,6 +49,7 @@ export default function WorkerForm() {
             emergencyResponder: false,
             additionalDetails: ''
         });
+        if (onSuccess) onSuccess();
     } catch (error) {
         // Display detailed error message from the server
         const errorMessage = error.response?.data?.message || 'Error registering worker';

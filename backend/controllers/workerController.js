@@ -36,13 +36,32 @@ export const addWorker = async (req, res) => {
 
 export const updateWorker = async (req, res) => {
     try {
-        const { department, shift, location, available } = req.body;
-        const { id } = req.params; // Get ID from URL parameter
+        const {
+            firstName, lastName, email, phone, age, gender,
+            department, shift, location, available,
+            emergencyResponder, startDate, additionalDetails
+        } = req.body;
+        const { id } = req.params;
+
+        const updateFields = {};
+        if (firstName !== undefined) updateFields.firstName = firstName;
+        if (lastName !== undefined) updateFields.lastName = lastName;
+        if (email !== undefined) updateFields.email = email;
+        if (phone !== undefined) updateFields.phone = phone;
+        if (age !== undefined) updateFields.age = age;
+        if (gender !== undefined) updateFields.gender = gender;
+        if (department !== undefined) updateFields.department = department;
+        if (shift !== undefined) updateFields.shift = shift;
+        if (location !== undefined) updateFields.location = location;
+        if (available !== undefined) updateFields.available = available;
+        if (emergencyResponder !== undefined) updateFields.emergencyResponder = emergencyResponder;
+        if (startDate !== undefined) updateFields.startDate = startDate;
+        if (additionalDetails !== undefined) updateFields.additionalDetails = additionalDetails;
 
         const updatedWorker = await Worker.findByIdAndUpdate(
-            id, // Use req.params.id instead of req.body.id
-            { department, shift, location, available },
-            { new: true } // Return the updated document
+            id,
+            updateFields,
+            { new: true, runValidators: true }
         );
 
         if (!updatedWorker) {

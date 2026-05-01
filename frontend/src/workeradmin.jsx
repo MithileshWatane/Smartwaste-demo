@@ -1,6 +1,7 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Workerform from './workerform'
 export default function adminworker() {
+  const [showAddWorkerModal, setShowAddWorkerModal] = useState(false);
   return (
   <>
   
@@ -1022,6 +1023,7 @@ export default function adminworker() {
               <button
                 className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center"
                 id="el-oh7qp143"
+                onClick={() => setShowAddWorkerModal(true)}
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -1721,10 +1723,21 @@ export default function adminworker() {
 
 
 
-
-
-
-
+{/* Add Worker Modal */}
+{showAddWorkerModal && (
+  <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4">
+    <div className="relative w-full max-w-4xl max-h-[95vh] overflow-y-auto rounded-lg shadow-2xl">
+      <button
+        onClick={() => setShowAddWorkerModal(false)}
+        className="absolute top-4 right-4 z-10 bg-gray-700 hover:bg-gray-600 text-white rounded-full w-8 h-8 flex items-center justify-center text-lg font-bold"
+        aria-label="Close"
+      >
+        ×
+      </button>
+      <Workerform onSuccess={() => setShowAddWorkerModal(false)} />
+    </div>
+  </div>
+)}
 
 </div>
   </>
